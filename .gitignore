@@ -5,12 +5,12 @@ __pycache__/
 .DS_Store
 
 # Data is re-downloadable from the APIs; keep only the folder skeleton.
-data/raw/**
-data/interim/**
-data/processed/**
-!data/**/.gitkeep
+#data/raw/**
+#data/interim/**
+#data/processed/**
+#!data/**/.gitkeep
 
 # Generated outputs
-reports/figures/*
-reports/tables/*
-!reports/**/.gitkeep
+#reports/figures/*
+#reports/tables/*
+#!reports/**/.gitkeep

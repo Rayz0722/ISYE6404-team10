@@ -1,0 +1,3 @@
+k_event,game_date,away,home,k_ticker_home,k_ticker_away,k_y_home,k_y_away,k_occurrence_utc,k_rules,k_issue
+KXNBAGAME-26MAR18DENMEM,2026-03-18,DEN,MEM,KXNBAGAME-26MAR18DENMEM-MEM,KXNBAGAME-26MAR18DENMEM-DEN,1.0,0.0,2026-03-19 00:30:00+00:00,"If Memphis wins the Denver at Memphis professional basketball game originally scheduled for Mar 18, 2026, then the market resolves to Yes. nan",
+KXNBAGAME-26MAR31DALMIL,2026-03-31,DAL,MIL,KXNBAGAME-26MAR31DALMIL-MIL,KXNBAGAME-26MAR31DALMIL-DAL,1.0,0.0,2026-04-01 00:00:00+00:00,"If Milwaukee wins the Dallas at Milwaukee professional basketball game originally scheduled for Mar 31, 2026, then the market resolves to Yes. nan",

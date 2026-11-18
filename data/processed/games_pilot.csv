@@ -1,0 +1,181 @@
+game_id,pm_slug,pm_condition_id,game_date,away,home,pm_token_home,pm_token_away,pm_y_home,game_start_utc,pm_uma_status,pm_tick_size,pm_volume,pm_rules,pm_issue,k_event,k_ticker_home,k_ticker_away,k_y_home,k_y_away,k_occurrence_utc,k_rules,k_issue,y_home,outcome_agree,pm_rule_flags,k_rule_flags,start_time_gap_min,rules_verified
+2026-01-10_CHA@UTA,nba-cha-uta-2026-01-10,0x05d2ffddc558c2c3b5b89de64f700ee0885fdea82440a895cd79bd8cf964d1a3,2026-01-10,CHA,UTA,82150370526775779694717872566348092217597526376726820524618641395190942036461,52586413379648866858172849697342239875667710210314028413379286435170451497044,0,2026-01-11 02:30:00+00:00,resolved,0.001,1261146.906192,"In the upcoming NBA game, scheduled for January 10 at 9:30PM ET:
+If the Hornets win, the market will resolve to ""Hornets"".
+If the Jazz win, the market will resolve to ""Jazz"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-26JAN10CHAUTA,KXNBAGAME-26JAN10CHAUTA-UTA,KXNBAGAME-26JAN10CHAUTA-CHA,0.0,1.0,2026-01-11 02:30:00+00:00,"If Utah wins the Charlotte at Utah professional basketball game originally scheduled for Jan 10, 2026, then the market resolves to Yes. nan",,0.0,True,"postpone,cancel,overtime",,0.0,False
+2026-02-21_MEM@MIA,nba-mem-mia-2026-02-21,0xe975fce561bbbe5d6508a04f129980202c18711bc589b1c86c42b2fad0fb991b,2026-02-21,MEM,MIA,578996315888643781675492591102011753804795259699563958881053242726501751916,112192162093505638124331445836138220643755716041050734523135726522990261161735,1,2026-02-22 01:00:00+00:00,resolved,0.001,2379777.298514,"In the upcoming NBA game, scheduled for February 21 at 8:00PM ET:
+If the Grizzlies win, the market will resolve to ""Grizzlies"".
+If the Heat win, the market will resolve to ""Heat"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-26FEB21MEMMIA,KXNBAGAME-26FEB21MEMMIA-MIA,KXNBAGAME-26FEB21MEMMIA-MEM,1.0,0.0,2026-02-22 01:00:00+00:00,"If Miami wins the Memphis at Miami professional basketball game originally scheduled for Feb 21, 2026, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2025-12-23_TOR@MIA,nba-tor-mia-2025-12-23,0x469ed672eb7e73d5f3eff7e432e36b75a1a7dbd5eaa75ea777e93158d798089f,2025-12-23,TOR,MIA,109862524975801058319116535550183248331138361587262932867091129460673671281385,110119311173494671871843071557010987919425130876645825914506174503203720718595,0,2025-12-24 00:30:00+00:00,resolved,0.001,952763.307156,"In the upcoming NBA game, scheduled for December 23 at 7:30PM ET:
+If the Raptors win, the market will resolve to ""Raptors"".
+If the Heat win, the market will resolve to ""Heat"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-25DEC23TORMIA,KXNBAGAME-25DEC23TORMIA-MIA,KXNBAGAME-25DEC23TORMIA-TOR,0.0,1.0,2025-12-24 00:30:00+00:00,"If Miami wins the Toronto vs Miami professional basketball game originally scheduled for Dec 23, 2025, then the market resolves to Yes. nan",,0.0,True,"postpone,cancel,overtime",,0.0,False
+2025-11-10_SAS@CHI,nba-sas-chi-2025-11-11,0x127434070b4800a00a7aa06e1b97e0a3e5c8a14ef9386c46c4cbf23bb7664bf0,2025-11-10,SAS,CHI,85746688868290450040230932766202407089641918105921960733382789748152583308565,37643753344900945496168098099201132973631866398902057360547047477107156435185,0,2025-11-11 01:00:00+00:00,resolved,0.001,926923.323879,"In the upcoming NBA game, scheduled for November 10 at 8:00PM ET:
+If the Spurs win, the market will resolve to ""Spurs"".
+If the Bulls win, the market will resolve to ""Bulls"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-25NOV10SASCHI,KXNBAGAME-25NOV10SASCHI-CHI,KXNBAGAME-25NOV10SASCHI-SAS,0.0,1.0,2025-11-11 01:00:00+00:00,"If Chicago wins the San Antonio vs Chicago professional basketball game originally scheduled for Nov 10, 2025, then the market resolves to Yes. nan",,0.0,True,"postpone,cancel,overtime",,0.0,False
+2026-01-22_SAS@UTA,nba-sas-uta-2026-01-22,0xbd5f1acf3dbf19adf30018992d0b6b99b40d5fa54d4dc37704a3b1f40f678732,2026-01-22,SAS,UTA,22557889206058081519238629542993001351405462601815089072669086244630632288080,63936600242743004570327343148823143996623284017269691510576428761255074101330,0,2026-01-23 02:00:00+00:00,resolved,0.001,2144595.618907,"In the upcoming NBA game, scheduled for January 22 at 9:00PM ET:
+If the Spurs win, the market will resolve to ""Spurs"".
+If the Jazz win, the market will resolve to ""Jazz"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-26JAN22SASUTA,KXNBAGAME-26JAN22SASUTA-UTA,KXNBAGAME-26JAN22SASUTA-SAS,0.0,1.0,2026-01-23 02:00:00+00:00,"If Utah wins the San Antonio at Utah professional basketball game originally scheduled for Jan 22, 2026, then the market resolves to Yes. nan",,0.0,True,"postpone,cancel,overtime",,0.0,False
+2025-12-27_IND@MIA,nba-ind-mia-2025-12-27,0xcf1b973917719e4cdd73ee72bf79bb064e6213d4aa4f451ce25f45dc41c5aa3f,2025-12-27,IND,MIA,6052747492224723772812216957616358035954687757606960481437644869165780312353,14711910485693776408435634831238393932395662775883701487009032891705950409943,1,2025-12-28 01:00:00+00:00,resolved,0.001,1647641.711251,"In the upcoming NBA game, scheduled for December 27 at 8:00PM ET:
+If the Pacers win, the market will resolve to ""Pacers"".
+If the Heat win, the market will resolve to ""Heat"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-25DEC27INDMIA,KXNBAGAME-25DEC27INDMIA-MIA,KXNBAGAME-25DEC27INDMIA-IND,1.0,0.0,2025-12-28 01:00:00+00:00,"If Miami wins the Indiana vs Miami professional basketball game originally scheduled for Dec 27, 2025, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2025-12-29_GSW@BKN,nba-gsw-bkn-2025-12-29,0xccfedc6e2d2fec6ae4149067c63eb2eaf2c95f5581a78b82f530d774dc72ae6c,2025-12-29,GSW,BKN,92662952857347638633465942107943389386343052419997344392927364182453600411885,113709855725706360067582711964300532194744560495241423140695836183750621340402,0,2025-12-30 00:30:00+00:00,resolved,0.001,2325441.939569,"In the upcoming NBA game, scheduled for December 29 at 7:30PM ET:
+If the Warriors win, the market will resolve to ""Warriors"".
+If the Nets win, the market will resolve to ""Nets"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-25DEC29GSWBKN,KXNBAGAME-25DEC29GSWBKN-BKN,KXNBAGAME-25DEC29GSWBKN-GSW,0.0,1.0,2025-12-30 00:30:00+00:00,"If Brooklyn wins the Golden State vs Brooklyn professional basketball game originally scheduled for Dec 29, 2025, then the market resolves to Yes. nan",,0.0,True,"postpone,cancel,overtime",,0.0,False
+2026-01-17_BOS@ATL,nba-bos-atl-2026-01-17,0xadca52c2d196f1cd7255e45e80aace8a49debdc04a3d2fd102e03d2542d5e7b0,2026-01-17,BOS,ATL,73197089867058556960988229092680052998459880218609911423381993792517124119925,115305044891987164832754775994589881063212660872117764024788306964300115107856,0,2026-01-18 00:30:00+00:00,resolved,0.001,869003.059401,"In the upcoming NBA game, scheduled for January 17 at 7:30PM ET:
+If the Celtics win, the market will resolve to ""Celtics"".
+If the Hawks win, the market will resolve to ""Hawks"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-26JAN17BOSATL,KXNBAGAME-26JAN17BOSATL-ATL,KXNBAGAME-26JAN17BOSATL-BOS,0.0,1.0,2026-01-18 00:30:00+00:00,"If Atlanta wins the Boston at Atlanta professional basketball game originally scheduled for Jan 17, 2026, then the market resolves to Yes. nan",,0.0,True,"postpone,cancel,overtime",,0.0,False
+2026-03-25_HOU@MIN,nba-hou-min-2026-03-25,0x9b51d021c60ec92110e2af1a7970923aa1c2ff5dc2baaff0ea11766f427b2797,2026-03-25,HOU,MIN,111191110166685402703345809072251891917258815235664098103848966919430435408957,92478388793162701688228117655170187221557905686840754078187669782700067722048,1,2026-03-26 01:30:00+00:00,resolved,0.001,,"In the upcoming NBA game, scheduled for March 25 at 9:30PM ET:
+If the Rockets win, the market will resolve to ""Rockets"".
+If the Timberwolves win, the market will resolve to ""Timberwolves"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-26MAR25HOUMIN,KXNBAGAME-26MAR25HOUMIN-MIN,KXNBAGAME-26MAR25HOUMIN-HOU,1.0,0.0,2026-03-26 01:30:00+00:00,"If Minnesota wins the Houston at Minnesota professional basketball game originally scheduled for Mar 25, 2026, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2026-02-25_OKC@DET,nba-okc-det-2026-02-25,0x70d9dd2498471e4e31e280f832207dc8ba20eaede2762cca42b74f101675250e,2026-02-25,OKC,DET,28935778448990015655176315222227332932706161344311463353800953649467605216714,60876783433371511700711948210449909733777178940058215759873715506260956162329,1,2026-02-26 00:30:00+00:00,resolved,0.001,4663478.068097,"In the upcoming NBA game, scheduled for February 25 at 7:30PM ET:
+If the Thunder win, the market will resolve to ""Thunder"".
+If the Pistons win, the market will resolve to ""Pistons"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-26FEB25OKCDET,KXNBAGAME-26FEB25OKCDET-DET,KXNBAGAME-26FEB25OKCDET-OKC,1.0,0.0,2026-02-26 00:30:00+00:00,"If Detroit wins the Oklahoma City at Detroit professional basketball game originally scheduled for Feb 25, 2026, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2026-04-09_CHI@WAS,nba-chi-was-2026-04-09,0x29059fdef7014dded7d53c5cf8585078265ed56e41de310573ee14acd926ddca,2026-04-09,CHI,WAS,78108883873731751444585823432571874375565409313122849324303960320208551479629,40603584547664761921909395349739403904321738822043017992948197051472379015626,0,2026-04-09 23:00:00+00:00,resolved,0.001,1758457.7882819998,"In the upcoming NBA game, scheduled for April 9 at 7:00PM ET:
+If the Bulls win, the market will resolve to ""Bulls"".
+If the Wizards win, the market will resolve to ""Wizards"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-26APR09CHIWAS,KXNBAGAME-26APR09CHIWAS-WAS,KXNBAGAME-26APR09CHIWAS-CHI,0.0,1.0,2026-04-09 23:00:00+00:00,"If Washington wins the Chicago at Washington professional basketball game originally scheduled for Apr 9, 2026, then the market resolves to Yes. nan",,0.0,True,"postpone,cancel,overtime",,0.0,False
+2026-02-03_ORL@OKC,nba-orl-okc-2026-02-03,0x19a73228ad568b07a8ca7e52d3b1c78430f8ebd4704ccd42dc031b895c049746,2026-02-03,ORL,OKC,19410395034837125469891059433041444992924948482142738591910808764491644279863,85197994910792066555961642318438736701826922553469381954551572186674036021666,1,2026-02-04 01:00:00+00:00,resolved,0.001,2263428.273282,"In the upcoming NBA game, scheduled for February 3 at 8:00PM ET:
+If the Magic win, the market will resolve to ""Magic"".
+If the Thunder win, the market will resolve to ""Thunder"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-26FEB03ORLOKC,KXNBAGAME-26FEB03ORLOKC-OKC,KXNBAGAME-26FEB03ORLOKC-ORL,1.0,0.0,2026-02-04 01:00:00+00:00,"If Oklahoma City wins the Orlando at Oklahoma City professional basketball game originally scheduled for Feb 3, 2026, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2026-01-16_CHI@BKN,nba-chi-bkn-2026-01-16,0x8f7cb58083390b3135aac7fbf8da19ad604acc683775f57eb63afa90f8943093,2026-01-16,CHI,BKN,22421049321705741406185058203527487464800136952201992688164751570575042296947,29146160671481359066444482741531986109744800252800957385983009133995321102439,1,2026-01-17 00:30:00+00:00,resolved,0.001,1895081.017309,"In the upcoming NBA game, scheduled for January 16 at 7:30PM ET:
+If the Bulls win, the market will resolve to ""Bulls"".
+If the Nets win, the market will resolve to ""Nets"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-26JAN16CHIBKN,KXNBAGAME-26JAN16CHIBKN-BKN,KXNBAGAME-26JAN16CHIBKN-CHI,1.0,0.0,2026-01-17 00:30:00+00:00,"If Brooklyn wins the Chicago at Brooklyn professional basketball game originally scheduled for Jan 16, 2026, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2025-11-25_ORL@PHI,nba-orl-phi-2025-11-25,0xd50ceea48bf35887b52e07ac4a3aacd237d62e23bfea8572e2446cf4f33100a2,2025-11-25,ORL,PHI,8664377103677583574031596645766062818655796537898141489000858682512868822019,57752284367725034287346435471057328308444915233524699870210440654102418844310,0,2025-11-26 01:00:00+00:00,resolved,0.001,3659620.683779,"In the upcoming NBA game, scheduled for November 25 at 8:00PM ET:
+If the Magic win, the market will resolve to ""Magic"".
+If the 76ers win, the market will resolve to ""76ers"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-25NOV25ORLPHI,KXNBAGAME-25NOV25ORLPHI-PHI,KXNBAGAME-25NOV25ORLPHI-ORL,0.0,1.0,2025-11-26 01:00:00+00:00,"If Philadelphia wins the Orlando vs Philadelphia professional basketball game originally scheduled for Nov 25, 2025, then the market resolves to Yes. nan",,0.0,True,"postpone,cancel,overtime",,0.0,False
+2025-12-12_BKN@DAL,nba-bkn-dal-2025-12-12,0x9ea6380d815174be8b3ec580e17c37cfa70765bd86828520fe2ee6ba39e8ca5b,2025-12-12,BKN,DAL,34333443176867461072231446371138778870164371295253349822845189261268287255126,66963470244148325559673569313670431985218720013094584815822026849766539432343,1,2025-12-13 01:30:00+00:00,resolved,0.001,1158303.927258,"In the upcoming NBA game, scheduled for December 12 at 8:30PM ET:
+If the Nets win, the market will resolve to ""Nets"".
+If the Mavericks win, the market will resolve to ""Mavericks"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-25DEC12BKNDAL,KXNBAGAME-25DEC12BKNDAL-DAL,KXNBAGAME-25DEC12BKNDAL-BKN,1.0,0.0,2025-12-13 01:30:00+00:00,"If Dallas wins the Brooklyn vs Dallas professional basketball game originally scheduled for Dec 12, 2025, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2026-02-25_SAC@HOU,nba-sac-hou-2026-02-25,0x4300a603ffbd0e76f5be7cdb2a927ace7b43962b35212567045671cf575cceaa,2026-02-25,SAC,HOU,32633177615617395626060998190995423357453112034519599924720345282685551494491,74789549800693149244471172795542095858561538799249289670632649838370342323362,1,2026-02-26 01:00:00+00:00,resolved,0.001,2509082.995011,"In the upcoming NBA game, scheduled for February 25 at 8:00PM ET:
+If the Kings win, the market will resolve to ""Kings"".
+If the Rockets win, the market will resolve to ""Rockets"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-26FEB25SACHOU,KXNBAGAME-26FEB25SACHOU-HOU,KXNBAGAME-26FEB25SACHOU-SAC,1.0,0.0,2026-02-26 01:00:00+00:00,"If Houston wins the Sacramento at Houston professional basketball game originally scheduled for Feb 25, 2026, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2025-11-26_IND@TOR,nba-ind-tor-2025-11-26,0xdee7a8155bb65d198be99de9668a3c7cdeb389d82093721d707e00e64defd660,2025-11-26,IND,TOR,60694862104208946127101191862764020686421068082868430358049265625197697810285,57061408395965136937285978196068884219583577716014924958108659962071316540514,1,2025-11-27 00:30:00+00:00,resolved,0.001,1222826.939681,"In the upcoming NBA game, scheduled for November 26 at 7:30PM ET:
+If the Pacers win, the market will resolve to ""Pacers"".
+If the Raptors win, the market will resolve to ""Raptors"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-25NOV26INDTOR,KXNBAGAME-25NOV26INDTOR-TOR,KXNBAGAME-25NOV26INDTOR-IND,1.0,0.0,2025-11-27 00:30:00+00:00,"If Toronto wins the Indiana vs Toronto professional basketball game originally scheduled for Nov 26, 2025, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2025-11-20_ATL@SAS,nba-atl-sas-2025-11-20,0x73fab3a274c69f704bd9fabf4023761149e28969629947fce082b06a9abcb070,2025-11-20,ATL,SAS,56804234969835798126771072342180734040581191813286538704677679892608517363937,106975007732824963033053817343504096236542630119445499613952259293523465260936,1,2025-11-21 01:00:00+00:00,resolved,0.001,2434161.160729,"In the upcoming NBA game, scheduled for November 20 at 8:00PM ET:
+If the Hawks win, the market will resolve to ""Hawks"".
+If the Spurs win, the market will resolve to ""Spurs"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-25NOV20ATLSAS,KXNBAGAME-25NOV20ATLSAS-SAS,KXNBAGAME-25NOV20ATLSAS-ATL,1.0,0.0,2025-11-21 01:00:00+00:00,"If San Antonio wins the Atlanta vs San Antonio professional basketball game originally scheduled for Nov 20, 2025, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2026-03-20_ATL@HOU,nba-atl-hou-2026-03-20,0x9def26bb99872ed3b904cc0791eb0ecec2d3383f481148c81d10ae75157f857c,2026-03-20,ATL,HOU,29095775107738931708237744707896643458102828851719153739200449139131473565877,54606307018656942720550200753027815667372018473623036094729426326643631855412,1,2026-03-21 00:00:00+00:00,resolved,0.001,,"In the upcoming NBA game, scheduled for March 20 at 8:00PM ET:
+If the Hawks win, the market will resolve to ""Hawks"".
+If the Rockets win, the market will resolve to ""Rockets"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-26MAR20ATLHOU,KXNBAGAME-26MAR20ATLHOU-HOU,KXNBAGAME-26MAR20ATLHOU-ATL,1.0,0.0,2026-03-21 00:00:00+00:00,"If Houston wins the Atlanta at Houston professional basketball game originally scheduled for Mar 20, 2026, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2025-11-09_BKN@NYK,nba-bkn-nyk-2025-11-09,0xfa0e0148ec3afd76535dd7c779c812795e4b830ee43ab5dac0205cbf45026332,2025-11-09,BKN,NYK,10788783255154901387172123553625220575210191398487353823467006432368831615917,100724537987628679153191938953673102394941712712825934803476493856871849022605,1,2025-11-09 23:00:00+00:00,resolved,0.001,600299.421574,"In the upcoming NBA game, scheduled for November 9 at 6:00PM ET:
+If the Nets win, the market will resolve to ""Nets"".
+If the Knicks win, the market will resolve to ""Knicks"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-25NOV09BKNNYK,KXNBAGAME-25NOV09BKNNYK-NYK,KXNBAGAME-25NOV09BKNNYK-BKN,1.0,0.0,2025-11-09 23:00:00+00:00,"If New York K wins the Brooklyn vs New York K professional basketball game originally scheduled for Nov 9, 2025, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2026-03-11_CLE@ORL,nba-cle-orl-2026-03-11,0xfeb83d6b0a5cdd4b29d6c2511a143a894f4d93f0acf4e680c3ff7aa26a933eeb,2026-03-11,CLE,ORL,77619318109975506242531298261529984370656607593037814557251663712110215683177,60679407853710519809097003366355550416866677352872320354466126807991773860745,1,2026-03-11 23:30:00+00:00,resolved,0.001,,"In the upcoming NBA game, scheduled for March 11 at 7:30PM ET:
+If the Cavaliers win, the market will resolve to ""Cavaliers"".
+If the Magic win, the market will resolve to ""Magic"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-26MAR11CLEORL,KXNBAGAME-26MAR11CLEORL-ORL,KXNBAGAME-26MAR11CLEORL-CLE,1.0,0.0,2026-03-11 23:30:00+00:00,"If Orlando wins the Cleveland at Orlando professional basketball game originally scheduled for Mar 11, 2026, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2026-03-11_TOR@NOP,nba-tor-nop-2026-03-11,0x4f67296807ad1b64f70297d77a059ab9f00fead8febb757116e772c244247e76,2026-03-11,TOR,NOP,108169633748796699835423252075612439448421363005186734107455338898295196788374,18553463980526362339707833877276037297713288516425164598992839582844440857398,1,2026-03-12 00:00:00+00:00,resolved,0.001,,"In the upcoming NBA game, scheduled for March 11 at 8:00PM ET:
+If the Raptors win, the market will resolve to ""Raptors"".
+If the Pelicans win, the market will resolve to ""Pelicans"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-26MAR11TORNOP,KXNBAGAME-26MAR11TORNOP-NOP,KXNBAGAME-26MAR11TORNOP-TOR,1.0,0.0,2026-03-12 00:00:00+00:00,"If New Orleans wins the Toronto at New Orleans professional basketball game originally scheduled for Mar 11, 2026, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2025-11-21_DEN@HOU,nba-den-hou-2025-11-21,0x590d221a8ef492c22a8170fea54067fc51d5548a193ac669cc71e2358537fdd0,2025-11-21,DEN,HOU,85514956529460662173224252811953926229219629420429372533599702304601029043253,12177162741503020334979665607885349379215113807960108480857227039565101628147,0,2025-11-22 02:30:00+00:00,resolved,0.001,2401595.95027,"In the upcoming NBA game, scheduled for November 21 at 9:30PM ET:
+If the Nuggets win, the market will resolve to ""Nuggets"".
+If the Rockets win, the market will resolve to ""Rockets"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-25NOV21DENHOU,KXNBAGAME-25NOV21DENHOU-HOU,KXNBAGAME-25NOV21DENHOU-DEN,0.0,1.0,2025-11-22 02:30:00+00:00,"If Houston wins the Denver vs Houston professional basketball game originally scheduled for Nov 21, 2025, then the market resolves to Yes. nan",,0.0,True,"postpone,cancel,overtime",,0.0,False
+2026-03-03_MEM@MIN,nba-mem-min-2026-03-03,0x3c79a37af2fc03f57226323473d6c14f242744cf3d47ddc7ca04616b162c18c2,2026-03-03,MEM,MIN,99755386964190968134188123127214877488579543838059411846643187611890608169708,98727966476838206491348199530730121211708620447743349807965088295587584128693,1,2026-03-04 01:00:00+00:00,resolved,0.001,2707372.67751,"In the upcoming NBA game, scheduled for March 3 at 8:00PM ET:
+If the Grizzlies win, the market will resolve to ""Grizzlies"".
+If the Timberwolves win, the market will resolve to ""Timberwolves"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-26MAR03MEMMIN,KXNBAGAME-26MAR03MEMMIN-MIN,KXNBAGAME-26MAR03MEMMIN-MEM,1.0,0.0,2026-03-04 01:00:00+00:00,"If Minnesota wins the Memphis at Minnesota professional basketball game originally scheduled for Mar 3, 2026, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2025-12-22_DAL@NOP,nba-dal-nop-2025-12-22,0xee7c7b4574d76aea6ee66a6bfb0e74430659fcb99cebc32a6db3b083190c6d58,2025-12-22,DAL,NOP,80602130064255084600671974005991762900128455750636798207167868961683156675629,83773278569419803610750735135290921794974741510524703391112705616103323687667,1,2025-12-23 01:00:00+00:00,resolved,0.001,2153973.865886,"In the upcoming NBA game, scheduled for December 22 at 8:00PM ET:
+If the Mavericks win, the market will resolve to ""Mavericks"".
+If the Pelicans win, the market will resolve to ""Pelicans"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-25DEC22DALNOP,KXNBAGAME-25DEC22DALNOP-NOP,KXNBAGAME-25DEC22DALNOP-DAL,1.0,0.0,2025-12-23 01:00:00+00:00,"If New Orleans wins the Dallas vs New Orleans professional basketball game originally scheduled for Dec 22, 2025, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2025-12-19_MIA@BOS,nba-mia-bos-2025-12-19,0xedc15ebc401dfb86fe255bbe32b51c2b787dfa366ec8c7a1decb6576d93182af,2025-12-19,MIA,BOS,49237815910825648432040497135317702065245027936302400075746347925477822515566,93023768887586549516380306125170768141689465984033663800992231565521245286731,1,2025-12-20 00:00:00+00:00,resolved,0.001,1696782.499461,"In the upcoming NBA game, scheduled for December 19 at 7:00PM ET:
+If the Heat win, the market will resolve to ""Heat"".
+If the Celtics win, the market will resolve to ""Celtics"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-25DEC19MIABOS,KXNBAGAME-25DEC19MIABOS-BOS,KXNBAGAME-25DEC19MIABOS-MIA,1.0,0.0,2025-12-20 00:00:00+00:00,"If Boston wins the Miami vs Boston professional basketball game originally scheduled for Dec 19, 2025, then the market resolves to Yes. nan",,1.0,True,"postpone,cancel,overtime",,0.0,False
+2026-02-02_PHI@LAC,nba-phi-lac-2026-02-02,0xaa0f4e7dac1cdb9a2c3d87be90f9f218d64f9350b22c29d168cafdc356de883a,2026-02-02,PHI,LAC,93799078975342264348480273095806513539929747716429844396856326874856596815528,873119160580253934971114664405358930345999749423007211153631912296541174826,0,2026-02-03 03:00:00+00:00,resolved,0.001,6168488.553783,"In the upcoming NBA game, scheduled for February 2 at 10:00PM ET:
+If the 76ers win, the market will resolve to ""76ers"".
+If the Clippers win, the market will resolve to ""Clippers"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-26FEB02PHILAC,KXNBAGAME-26FEB02PHILAC-LAC,KXNBAGAME-26FEB02PHILAC-PHI,0.0,1.0,2026-02-03 03:00:00+00:00,"If Los Angeles C wins the Philadelphia at Los Angeles C professional basketball game originally scheduled for Feb 2, 2026, then the market resolves to Yes. nan",,0.0,True,"postpone,cancel,overtime",,0.0,False
+2026-02-22_NYK@CHI,nba-nyk-chi-2026-02-22,0xa475bef757e8a4b31cd856e53e2226a283da69cf78860a66351a069d91b7a133,2026-02-22,NYK,CHI,83635735974402543851236265248323340956319701073396199716494589918517479020282,102288487407446333940435352021503500929750754425176682203842733973342287480536,0,2026-02-23 01:00:00+00:00,resolved,0.001,2860728.013523,"In the upcoming NBA game, scheduled for February 22 at 8:00PM ET:
+If the Knicks win, the market will resolve to ""Knicks"".
+If the Bulls win, the market will resolve to ""Bulls"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-26FEB22NYKCHI,KXNBAGAME-26FEB22NYKCHI-CHI,KXNBAGAME-26FEB22NYKCHI-NYK,0.0,1.0,2026-02-23 01:00:00+00:00,"If Chicago wins the New York at Chicago professional basketball game originally scheduled for Feb 22, 2026, then the market resolves to Yes. nan",,0.0,True,"postpone,cancel,overtime",,0.0,False
+2025-11-17_CHI@DEN,nba-chi-den-2025-11-17,0xf9c889dd150efc4f6b0223a3054ccec927e79cc067891b0f42d10cfb989ccb3b,2025-11-17,CHI,DEN,99914311010464361045434382397199437208058854859408377923228320145316121637127,76933537925012734145765275699601048762126632349350063097961046011216440685536,0,2025-11-18 02:00:00+00:00,resolved,0.001,2567977.949308,"In the upcoming NBA game, scheduled for November 17 at 9:00PM ET:
+If the Bulls win, the market will resolve to ""Bulls"".
+If the Nuggets win, the market will resolve to ""Nuggets"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-25NOV17CHIDEN,KXNBAGAME-25NOV17CHIDEN-DEN,KXNBAGAME-25NOV17CHIDEN-CHI,0.0,1.0,2025-11-18 02:00:00+00:00,"If Denver wins the Chicago vs Denver professional basketball game originally scheduled for Nov 17, 2025, then the market resolves to Yes. nan",,0.0,True,"postpone,cancel,overtime",,0.0,False
+2025-12-03_SAS@ORL,nba-sas-orl-2025-12-03,0xb72502347b6186d305e49add224b07e4ed01399e09320f95070e6d16eb773d5d,2025-12-03,SAS,ORL,31001962798942569684009922637681930551701210305039209468573577011625144060340,71888883036509350562726103470445222534316846454446530831577271444572401000416,0,2025-12-04 00:00:00+00:00,resolved,0.001,2025877.810673,"In the upcoming NBA game, scheduled for December 3 at 7:00PM ET:
+If the Spurs win, the market will resolve to ""Spurs"".
+If the Magic win, the market will resolve to ""Magic"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",,KXNBAGAME-25DEC03SASORL,KXNBAGAME-25DEC03SASORL-ORL,KXNBAGAME-25DEC03SASORL-SAS,0.0,1.0,2025-12-04 00:00:00+00:00,"If Orlando wins the San Antonio vs Orlando professional basketball game originally scheduled for Dec 3, 2025, then the market resolves to Yes. nan",,0.0,True,"postpone,cancel,overtime",,0.0,False

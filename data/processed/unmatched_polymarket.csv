@@ -1,0 +1,61 @@
+pm_slug,pm_condition_id,game_date,away,home,pm_token_home,pm_token_away,pm_y_home,game_start_utc,pm_uma_status,pm_tick_size,pm_volume,pm_rules,pm_issue
+nba-ind-mem-2025-10-26,0x9883ae4014f137825bd581e5a028366ef8e92292be4dd082b4ee8cb4aa1b9f6e,2025-10-25,IND,MEM,33092702979458800674699605933357322433135499169488335823314103659949243943878,33290598018364212620373139863402564366896081094016204793506433254228108977642,1,2025-10-26 00:00:00+00:00,resolved,0.01,2630.845486,"In the upcoming NBA game, scheduled for October 25 at 8:00PM ET:
+If the Pacers win, the market will resolve to ""Pacers"".
+If the Grizzlies win, the market will resolve to ""Grizzlies"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",
+nba-phx-den-2025-10-26,0xb7f88a9397796056ade7909fb9264807b7ab2f91bf4ba9519e0404276cbdc751,2025-10-25,PHX,DEN,24910576942535309899791760690661557537627922285109146010537764285423480143447,34056703977406413781406464500791811024951207533293277417663947447634710000690,1,2025-10-26 01:00:00+00:00,resolved,0.001,1916.553581,"In the upcoming NBA game, scheduled for October 25 at 9:00PM ET:
+If the Suns win, the market will resolve to ""Suns"".
+If the Nuggets win, the market will resolve to ""Nuggets"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",
+nba-hou-sas-2025-11-07,0xffb9efb9835aeae43f2ea3ce34582a803050f5870b63f77136590df913f81b8b,2025-11-07,HOU,SAS,74282398566686429399926257359811969361921700797186060417406003556521354851290,72944454803092274763851282261589745390772666552192621784016653192520678891365,1,2025-11-08 00:30:00+00:00,resolved,0.001,440091.459272,"In the upcoming NBA game, scheduled for November 7 at 7:30PM ET:
+If the Rockets win, the market will resolve to ""Rockets"".
+If the Spurs win, the market will resolve to ""Spurs"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",
+nba-gsw-den-2025-11-07,0x9567b6bf110d208dac13350f96cc79f5d667e04e0c496f257ec20dafb4cfdf5d,2025-11-07,GSW,DEN,89355074447509794508324604511979265928373537072158605704069024376157683023590,70194398777126664279052652509340034508775379740434891854877165262246935754140,1,2025-11-08 03:00:00+00:00,resolved,0.001,618945.941229,"In the upcoming NBA game, scheduled for November 7 at 10:00PM ET:
+If the Warriors win, the market will resolve to ""Warriors"".
+If the Nuggets win, the market will resolve to ""Nuggets"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",
+nba-nop-sas-2025-11-08,0xd11d47780aaaf1e7a75f8f495d2da94c99edcfbd38498a43448891cb5b0e3bf0,2025-11-08,NOP,SAS,50466057588243856194339597612481112881675512032061440240629971306105039233400,29958316016374644792637383956504484495870756483228865992615674665614747252170,1,2025-11-09 01:00:00+00:00,resolved,0.001,1205487.726655,"In the upcoming NBA game, scheduled for November 8 at 8:00PM ET:
+If the Pelicans win, the market will resolve to ""Pelicans"".
+If the Spurs win, the market will resolve to ""Spurs"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",
+nba-lac-okc-2025-12-17,0xcf9383aef54ce243f55f56c152ba6d97aafdf66514b3d0c0f28d02e1b678e321,2025-12-17,LAC,OKC,75262169573320724108841449358635015398492105869288903937591526011030848514346,51214671328815518093995049913968020225483753879298898875658691583226252272648,1,2025-12-18 01:00:00+00:00,resolved,0.001,242901.983497,"In the upcoming NBA game, scheduled for December 17 at 8:00PM ET:
+If the Clippers win, the market will resolve to ""Clippers"".
+If the Thunder win, the market will resolve to ""Thunder"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",
+nba-was-sas-2025-12-17,0xc189ced43aa92d1a2b4754d287165f3b4ec4b2e9a8cd980b9857e5079a3c444f,2025-12-17,WAS,SAS,68529567370686354330470565768256362372079224182012712702855207689628049568968,75530811962661597580741391248684209557627548964578835768133095137547072341921,1,2025-12-18 01:00:00+00:00,resolved,0.001,42626.248889,"In the upcoming NBA game, scheduled for December 17 at 8:00PM ET:
+If the Wizards win, the market will resolve to ""Wizards"".
+If the Spurs win, the market will resolve to ""Spurs"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",
+nba-sas-nyk-2025-12-16,0xc56c5506c20294b2d6a92a955936832b204265af93dabcdfd480d4968015662a,2025-12-16,SAS,NYK,44932239580441118415941871095650897235451605822560159331865166835667752676940,58394590596879832101518096578248875754987970130548567680246760062730293403529,1,2025-12-17 01:30:00+00:00,resolved,0.001,6458111.715365,"In the upcoming NBA game, scheduled for December 16 at 8:30PM ET:
+If the Spurs win, the market will resolve to ""Spurs"".
+If the Knicks win, the market will resolve to ""Knicks"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",
+nba-chi-mia-2026-01-30,0xb6139353e752b8f2336ce55b06465b093df2771ed7b1276b86d681dd61c93c13,2026-01-30,CHI,MIA,55525547345342074168065656810901383413256877581105486264471656235512350494213,38059375351441952868242501058521309885778528648707682302608689547362583682665,0,2026-01-31 01:00:00+00:00,resolved,0.001,113261.308443,"In the upcoming NBA game, scheduled for January 30 at 8:00PM ET:
+If the Bulls win, the market will resolve to ""Bulls"".
+If the Heat win, the market will resolve to ""Heat"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",
+nba-gsw-min-2026-01-25,0x0ad7bfefa1318072a7718199b97c81e3815c013987400910ec4f341eab657163,2026-01-25,GSW,MIN,46295172601519607125722904462828459465233821491397939264525803655276803288308,22548266195851269689477719506198642269528767995990837775232261605151563451942,0,2026-01-25 22:30:00+00:00,resolved,0.001,2497908.664063,"In the upcoming NBA game, scheduled for January 25 at 5:30PM ET:
+If the Warriors win, the market will resolve to ""Warriors"".
+If the Timberwolves win, the market will resolve to ""Timberwolves"".
+If the game is postponed, this market will remain open until the game has been completed.
+If the game is canceled entirely, with no make-up game, this market will resolve 50-50.
+The result will be determined based on the final score including any overtime periods.",
