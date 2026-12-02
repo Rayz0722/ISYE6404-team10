@@ -80,9 +80,15 @@ def collect_prices(games: pd.DataFrame, cutoffs=config.CUTOFFS_H, progress: bool
 
 
 def build_analysis_table(games: pd.DataFrame, prices: pd.DataFrame,
-                         basis: str = config.PRICE_BASIS) -> pd.DataFrame:
-    """Wide table: one row per game x cutoff with p_pm, p_k, y and inclusion."""
-    pm = prices[(prices.platform == "polymarket") & (prices.basis == "mid")]
+                         basis: str = config.PRICE_BASIS, pm_basis: str = "mid") -> pd.DataFrame:
+    """Wide table: one row per game x cutoff with p_pm, p_k, y and inclusion.
+
+    `basis` picks the Kalshi price; `pm_basis` the Polymarket one ("mid" = CLOB
+    /prices-history, "trade" = last on-chain fill from onchain.last_trades_at).
+    """
+    pm = prices[(prices.platform == "polymarket") & (prices.basis == pm_basis)]
+    if "complement_sum" not in pm:
+        pm = pm.assign(complement_sum=None)
     k = prices[(prices.platform == "kalshi") & (prices.basis == basis)]
     k_mid = prices[(prices.platform == "kalshi") & (prices.basis == "mid")]
     keep = ["game_id", "cutoff_h", "price", "age_s"]
@@ -103,4 +109,5 @@ def build_analysis_table(games: pd.DataFrame, prices: pd.DataFrame,
     wide["exclude_reason"] = reasons.str.rstrip(";")
     wide["included"] = wide["exclude_reason"] == ""
     wide["basis_k"] = basis
+    wide["basis_pm"] = pm_basis
     return wide.sort_values(["cutoff_h", "game_id"]).reset_index(drop=True)

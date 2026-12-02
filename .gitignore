@@ -14,3 +14,8 @@ __pycache__/
 #reports/figures/*
 #reports/tables/*
 #!reports/**/.gitkeep
+
+# Polymarket-v1 on-chain trades: too large for GitHub (>100 MB); rebuild with
+# scripts/06_fetch_onchain_trades.py
+*.parquet
+data/raw/polymarket_v1/

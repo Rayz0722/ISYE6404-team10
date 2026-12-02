@@ -2,6 +2,7 @@
 
     uv run python scripts/05_analyze.py            # main sample
     uv run python scripts/05_analyze.py --pilot    # pilot sample (no margin needed)
+    uv run python scripts/05_analyze.py --table data/processed/analysis_table_sens_ktrade.csv --tag _sens_ktrade
 """
 import argparse
 import json
@@ -19,9 +20,12 @@ from pmk.analysis.timing import analyze_timing, both_cutoffs
 ap = argparse.ArgumentParser()
 ap.add_argument("--pilot", action="store_true")
 ap.add_argument("--table", default=None, help="path to an analysis table CSV (overrides --pilot)")
+ap.add_argument("--tag", default=None, help="suffix for output files, so a sensitivity run never overwrites the main results")
 args = ap.parse_args()
 
-suffix = "_pilot" if args.pilot else ""
+if args.table and not args.tag:
+    raise SystemExit("--table needs --tag so the main results are not overwritten.")
+suffix = args.tag if args.tag else ("_pilot" if args.pilot else "")
 path = args.table or config.PROCESSED / f"analysis_table{suffix}.csv"
 if not args.pilot and args.table is None and config.EQUIVALENCE_MARGIN is None:
     raise SystemExit("Set EQUIVALENCE_MARGIN in config.py (with its justification) before the main analysis.")

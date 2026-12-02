@@ -43,6 +43,20 @@ def diff_histogram(d: np.ndarray, path: Path, title: str = ""):
     _save(fig, path)
 
 
+def onchain_gap_histogram(gaps: dict[str, np.ndarray], path: Path, title: str = ""):
+    """Histograms of (on-chain last trade − comparison price), one panel per label."""
+    fig, axes = plt.subplots(1, len(gaps), figsize=(4.2 * len(gaps), 3.2), sharey=True)
+    for ax, (label, d) in zip(np.atleast_1d(axes), gaps.items()):
+        d = d[np.isfinite(d)]
+        ax.hist(np.clip(d, -0.1, 0.1), bins=np.arange(-0.1025, 0.1026, 0.005), color="0.35")
+        ax.axvline(0, color="k", lw=0.8)
+        ax.set(xlabel=f"On-chain trade − {label}", title=f"median |gap| = {np.median(np.abs(d)):.4f}")
+    np.atleast_1d(axes)[0].set_ylabel("Game × cutoff")
+    if title:
+        fig.suptitle(title, y=1.04)
+    _save(fig, path)
+
+
 def price_scatter(p_pm: np.ndarray, p_k: np.ndarray, path: Path, title: str = ""):
     fig, ax = plt.subplots(figsize=(4.6, 4.6))
     ax.plot([0, 1], [0, 1], color="0.6", lw=1, ls="--")
