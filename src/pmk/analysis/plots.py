@@ -64,3 +64,66 @@ def price_scatter(p_pm: np.ndarray, p_k: np.ndarray, path: Path, title: str = ""
     ax.set(xlim=(0, 1), ylim=(0, 1), xlabel="Kalshi price (home win)",
            ylabel="Polymarket price (home win)", title=title)
     _save(fig, path)
+
+
+# --- Supplementary figures (step 10) -------------------------------------------
+def price_density(p_pm: np.ndarray, p_k: np.ndarray, path: Path):
+    """Histogram of both platforms' prices with Gaussian kernel density estimates."""
+    from scipy.stats import gaussian_kde
+    fig, ax = plt.subplots(figsize=(5.4, 3.4))
+    bins, grid = np.linspace(0, 1, 21), np.linspace(0, 1, 201)
+    ax.hist([p_pm, p_k], bins=bins, density=True, color=[PM_COLOR, K_COLOR], alpha=0.35,
+            label=["Polymarket", "Kalshi"])
+    for p, c in ((p_pm, PM_COLOR), (p_k, K_COLOR)):
+        ax.plot(grid, gaussian_kde(p)(grid), color=c, lw=1.4)
+    ax.set(xlim=(0, 1), xlabel="Quoted probability that the home team wins", ylabel="Density")
+    ax.legend(frameon=False)
+    _save(fig, path)
+
+
+def qq_normal(d: np.ndarray, path: Path):
+    from scipy import stats
+    (osm, osr), (slope, intercept, _) = stats.probplot(d, dist="norm")
+    fig, ax = plt.subplots(figsize=(4.4, 4.2))
+    ax.scatter(osm, osr, s=6, color="0.25")
+    ax.plot(osm, slope * osm + intercept, color=K_COLOR, lw=1)
+    ax.set(xlabel="Normal quantiles", ylabel="Sample quantiles of D")
+    _save(fig, path)
+
+
+def calibration_smooth(curves: dict, path: Path):
+    """curves: name -> (grid, fit, lo, hi, prices). One panel per platform."""
+    fig, axes = plt.subplots(1, len(curves), figsize=(4.4 * len(curves), 4.3), sharey=True)
+    for ax, (name, (grid, fit, lo, hi, p)), color in zip(np.atleast_1d(axes), curves.items(), (PM_COLOR, K_COLOR)):
+        ax.plot([0, 1], [0, 1], color="0.6", lw=1, ls="--")
+        ax.fill_between(grid, lo, hi, color=color, alpha=0.2, lw=0)
+        ax.plot(grid, fit, color=color, lw=1.6)
+        ax.plot(p, np.full(len(p), -0.03), "|", color="0.4", ms=5, alpha=0.3)
+        ax.set(xlim=(0, 1), ylim=(-0.06, 1), xlabel=f"{name} price (home win)", title=name)
+    np.atleast_1d(axes)[0].set_ylabel("Estimated home-win probability")
+    _save(fig, path)
+
+
+def gap_by_group(groups: dict[str, np.ndarray], path: Path, xlabel: str):
+    fig, ax = plt.subplots(figsize=(5.6, 3.4))
+    ax.boxplot([100 * g for g in groups.values()], tick_labels=list(groups), showfliers=True,
+               flierprops={"ms": 2, "alpha": 0.4}, medianprops={"color": K_COLOR})
+    ax.set(xlabel=xlabel, ylabel="|Polymarket − Kalshi| (cents)")
+    _save(fig, path)
+
+
+def weekly_trend(week: np.ndarray, value: np.ndarray, slope: float, intercept: float, path: Path):
+    fig, ax = plt.subplots(figsize=(5.6, 3.2))
+    ax.plot(week, 100 * value, "o-", color="0.25", ms=3.5, lw=0.8)
+    ax.plot(week, 100 * (intercept + slope * week), color=K_COLOR, lw=1.3, label="Theil–Sen line")
+    ax.set(xlabel="Week of the season", ylabel="Mean |Polymarket − Kalshi| (cents)")
+    ax.legend(frameon=False)
+    _save(fig, path)
+
+
+def gap_vs_volume(volume: np.ndarray, gap: np.ndarray, path: Path):
+    fig, ax = plt.subplots(figsize=(5.0, 3.6))
+    ax.scatter(volume, 100 * gap, s=7, alpha=0.4, color="0.2")
+    ax.set(xscale="log", xlabel="Polymarket volume before the 24 h cutoff (USDC)",
+           ylabel="|Polymarket − Kalshi| (cents)")
+    _save(fig, path)

@@ -33,6 +33,7 @@ uv run python scripts/05_analyze.py --table data/processed/analysis_table_sens_k
 uv run python scripts/05_analyze.py --table data/processed/analysis_table_sens_trade.csv --tag _sens_trade
 uv run python scripts/05_analyze.py --table data/processed/analysis_table_sens_pmtrade.csv --tag _sens_pmtrade
 uv run python scripts/09_sensitivity_summary.py
+uv run python scripts/10_supplementary.py
 ```
 
 Results go to `reports/tables/` and `reports/figures/`. Section 3 explains
@@ -99,7 +100,7 @@ so package versions may differ slightly.
 uv run pytest
 ```
 
-This should report 13 tests passing. The tests use synthetic data and need
+This should report 18 tests passing. The tests use synthetic data and need
 no network.
 
 Optionally, check that this machine can reach the live APIs. This makes a
@@ -340,6 +341,32 @@ uv run python scripts/09_sensitivity_summary.py
   better accuracy or just a systematic price offset.
 - **Writes:** `reports/tables/sensitivity_summary.csv`.
 
+### 10 — Supplementary nonparametric analyses
+
+```bash
+uv run python scripts/10_supplementary.py
+```
+
+- **Needs:** `analysis_table.csv` and `prices.csv` from step 03. The volume
+  analysis also needs the parquet from step 06 and is skipped without it.
+- **Does:** on the primary sample (24 h, mid vs mid):
+  1. descriptive summaries and price densities;
+  2. normality checks on D (Shapiro–Wilk, Anderson–Darling, Q–Q plot);
+  3. six ways to test E[D] = 0: paired t, percentile and BCa bootstrap,
+     sign-flip permutation, Wilcoxon signed-rank, sign test;
+  4. Spearman and Kendall correlations (prices, price gap, volume);
+  5. a kernel (Nadaraya–Watson) calibration curve with a bootstrap band,
+     bandwidth chosen by leave-one-out cross-validation;
+  6. Kruskal–Wallis by month and by favourite strength, with Holm-adjusted
+     pairwise Mann–Whitney tests;
+  7. Theil–Sen slope and Mann–Kendall test on weekly means;
+  8. exact McNemar test on which platform picks the winner.
+- **Writes:** `reports/tables/supplementary.json`, `descriptive.csv`,
+  `mean_d_methods.csv`, `strata_*.csv`, `weekly.csv`,
+  `calibration_smooth.csv`, and six figures in `reports/figures/`.
+- It uses its own random stream (`SEED + 10`), so the main results in
+  `results.json` do not change. **Time:** about a minute.
+
 ---
 
 ## 4. Where the results are
@@ -349,6 +376,7 @@ uv run python scripts/09_sensitivity_summary.py
 | Main results (accuracy, calibration, timing) | `reports/tables/results.json` |
 | Reliability tables | `reports/tables/reliability_{polymarket,kalshi}.csv` |
 | Sensitivity runs | `reports/tables/results_sens_*.json`, `sensitivity_summary.csv` |
+| Supplementary analyses | `reports/tables/supplementary.json` and the tables listed under step 10 |
 | CLOB vs on-chain trades | `reports/tables/onchain_check_summary.json`, `onchain_check.csv` |
 | Settlement check vs ESPN | `data/processed/results_check.csv` |
 | Figures (PNG + PDF) | `reports/figures/` |
@@ -420,8 +448,8 @@ src/pmk/
   prices.py        prices at cutoffs, analysis table with exclusion reasons
   onchain.py       Polymarket-v1 download/filter, last on-chain trade at cutoffs
   results.py       ESPN final scores, settlement check
-  analysis/        accuracy, calibration, timing, bootstrap, plots
-scripts/           00-09 pipeline steps (section 3)
+  analysis/        accuracy, calibration, timing, supplementary, bootstrap, plots
+scripts/           00-10 pipeline steps (section 3)
 tests/             synthetic tests (no network)
 data/              raw (API cache) / interim / processed
 reports/           tables and figures for the write-up

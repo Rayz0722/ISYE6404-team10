@@ -1,6 +1,6 @@
 # 项目进度：Polymarket vs. Kalshi（ISyE 6404 Team 10）
 
-更新：2026-12-02 · 对照文件：`isye6404-team10 abstract.pdf`
+更新：2026-12-07 · 对照文件：`isye6404-team10 abstract.pdf`
 
 研究对象：NBA 2025–26 常规赛 game-winner 合约，两个平台逐场配对，YES = 主队赢，在开赛前 24 h（主分析）和 1 h 取价。
 
@@ -19,9 +19,10 @@
 | 06 | `scripts/06_fetch_onchain_trades.py` + `src/pmk/onchain.py` | **新** Polymarket-v1 链上成交（Hugging Face），约 11 GB 边下边过滤，只留下我们的 1231 个市场 |
 | 07 | `scripts/07_fetch_results.py` + `src/pmk/results.py` | **新** 独立比分（ESPN）和两个平台的结算逐场对照，延期赛自动找补赛 |
 | 08 | `scripts/08_onchain_check.py` | **新** 链上成交价和 CLOB / Kalshi 价格对比；生成三张敏感性分析表 |
-| 09 | `scripts/09_sensitivity_summary.py` | **新** 主分析和敏感性分析放在一张表里对比 |
+| 09 | `scripts/09_sensitivity_summary.py` | 主分析和敏感性分析放在一张表里对比 |
+| 10 | `scripts/10_supplementary.py` + `src/pmk/analysis/supplementary.py` | **新** 补充非参数分析（第 4.6 节）：描述统计、正态性、六种推断方法对照、秩相关、核回归校准曲线、分层比较、赛季趋势、McNemar |
 
-- 测试：`tests/` 下 13 个合成数据测试，全部通过，不需要联网。
+- 测试：`tests/` 下 18 个合成数据测试，全部通过，不需要联网。
 - 依赖：新增 `pyarrow`，用来读 parquet。
 - `*.parquet` 和 `data/raw/polymarket_v1/` 已经加进 `.gitignore`：链上成交文件 112 MB，超过 GitHub 单文件 100 MB 的上限，需要时重跑 06 就能生成。
 
@@ -112,6 +113,78 @@
 - 敏感性分析：上面三张图各带 `_sens_ktrade` / `_sens_trade` / `_sens_pmtrade` 后缀的版本
 - 价格定义：`onchain_gap_hist`
 
+### 4.6 补充非参数分析（`reports/tables/supplementary.json`，2026-12-07）
+
+对照教授给的两份样例报告后补的。都在主分析样本上做（24 h，mid vs mid，n = 1220），用独立的随机数流，**主分析的数字没有变**。
+
+**(a) 数据概览**（`descriptive.csv`，图 `price_density`）
+
+| 24 h 截止点 | Polymarket | Kalshi |
+|---|---|---|
+| 价格均值 / 中位数 | 0.548 / 0.555 | 0.551 / 0.565 |
+| 价格范围 | 0.055 – 0.955 | 0.055 – 0.955 |
+| \|PM − K\| 中位数 / 均值 / 最大 | 0.5 分 / 0.8 分 / 9.5 分 | |
+| Kalshi 买卖价差中位数 | | 2 分（1 h 时为 1 分） |
+
+主队胜率 55.3%。截止前 Polymarket 链上成交额中位数 1.4 万 USDC（范围 76 – 52 万）。
+
+**(b) D 不服从正态分布**（图 `d_qq`）：Shapiro–Wilk W = 0.898，p < 10⁻²⁷；Anderson–Darling A² = 31.2；偏度 −1.06，超额峰度 10.0；24% 的值正好是 0。这是用非参数方法的依据。
+
+**(c) 同一个问题（E[D] = 0？）的六种做法**（`mean_d_methods.csv`）
+
+| 方法 | 检验的量 | p | 95% CI |
+|---|---|---|---|
+| 配对 t（参数方法，作对照） | 均值 | 0.048 | [−0.00119, −0.000004] |
+| Bootstrap 百分位法 | 均值 | | [−0.00120, −0.00002] |
+| Bootstrap BCa | 均值 | | [−0.00123, −0.00003] |
+| 符号翻转置换检验 | 均值 | 0.051 | |
+| Wilcoxon 符号秩 | 伪中位数（HL 估计 = 0） | 0.105 | |
+| 符号检验 | 中位数 | 0.92 | |
+
+- **"能测出来"这个结论很勉强**：针对均值的四种方法都落在 0.05 附近，置换检验是 0.051。稳的是"差异小到可以忽略"：所有区间都远在 ±0.005 以内。报告里建议写成"最多有一个极小的差异"，不要强调显著。
+- **三类检验结论不同的原因**：它们检验的不是同一个量。D 的中位数是 0，均值是负的，分布左偏。
+- **Kalshi 给主队的价格系统性偏高**：平均高 0.28 分；Kalshi 更高 600 场、Polymarket 更高 330 场、相等 290 场，符号检验 p < 10⁻¹⁸。于是客队赢时 Polymarket 更准（288 比 147），主队赢时 Kalshi 更准（324 比 190）。主分析的符号检验同样受这个影响，只是程度比成交价口径轻。
+
+**(d) 秩相关**
+
+| | Spearman | Kendall | p |
+|---|---|---|---|
+| PM 价格 vs K 价格 | 0.9986 | 0.976 | ≈ 0 |
+| \|PM − K\| vs PM 成交额 | −0.067 | −0.049 | 0.018 |
+| \|D\| vs PM 成交额 | −0.024 | −0.017 | 0.40 |
+| K 价差 vs PM 成交额 | −0.104 | −0.076 | < 0.001 |
+
+成交额大的比赛两边价格略微更接近，但准确度差距和成交额无关。
+**不要用"\|PM − K\| vs Kalshi 价差"这一项**：Pearson 是 +0.31，Spearman 是 −0.14，符号相反。原因是最小价位：价差 1 分时 Kalshi 的 mid 落在半分位上，价差 2 分时落在整分位上，而 Polymarket 的 mid 多在半分位上，所以秩相关量到的是价位网格，不是流动性。
+
+**(e) 核回归校准曲线**（图 `calibration_smooth`，`calibration_smooth.csv`）：Nadaraya–Watson，高斯核，带宽用留一交叉验证选，两边都是 0.05；2000 次 bootstrap 的逐点 95% 带。只在价格的中间 95%（0.13 – 0.89）上估计。两个平台的对角线在整个区间内都落在带内，最大偏离 0.039。和分组检验的结论一致。
+热门方偏差：热门方实际胜率 69.2%，Polymarket 平均报价 68.9%，残差 0.003，95% CI [−0.023, 0.028]，没有发现热门-冷门偏差。
+
+**(f) 分层比较**（`strata_month.csv`、`strata_strength.csv`，图 `gap_by_month`）
+
+| Kruskal–Wallis | H | df | p |
+|---|---|---|---|
+| D 按月份 | 3.90 | 6 | 0.69 |
+| D 按热门程度（4 档） | 0.18 | 3 | 0.98 |
+| \|PM − K\| 按月份 | 53.4 | 6 | < 10⁻⁹ |
+| \|PM − K\| 按热门程度 | 10.6 | 3 | 0.014 |
+
+准确度差距在各月、各档都一样；价格差距不一样。按月份的两两 Mann–Whitney（Holm 校正）显示 10 月和 12 月以后各月都不同，11 月和 2、3 月不同。
+
+**(g) 赛季内趋势**（`weekly.csv`，图 `gap_weekly_trend`，25 周，每周至少 10 场）
+
+| 每周均值 | Theil–Sen 斜率（每周） | 95% CI | Mann–Kendall τ | p |
+|---|---|---|---|---|
+| \|PM − K\| | −0.022 分 | [−0.034, −0.008] 分 | −0.54 | < 0.001 |
+| Kalshi 价差 | −0.039 分 | [−0.068, −0.013] 分 | −0.43 | 0.002 |
+| D | ≈ 0 | 包含 0 | 0.05 | 0.76 |
+
+**这是补充分析里最有内容的发现**：两个平台的价格差从 10 月的平均 1.5 分收窄到 3 月的 0.6 分，Kalshi 的价差同步收窄，但准确度差距全季没有变化。
+
+**(h) McNemar**：1211 场里（9 场有一边正好是 0.5，没有倾向，已去掉）两个平台只在 11 场上看好不同的球队：Polymarket 独对 8 场，Kalshi 独对 3 场，精确 p = 0.23。猜对率 69.2% 对 68.8%。
+
+**没有做的**：12 h / 6 h / 3 h 等更多截止点。需要先确认 Kalshi 的缓存是否覆盖这些时间点，可能要重新请求 API。
+
 ## 5. 还要做的
 
 **数据和规则（主要是 Haowen）**
@@ -125,7 +198,8 @@
 - [ ] 写报告正文。
 - [ ] 方法部分说明价格口径和 abstract 不同：abstract 的主口径是 last trade，实际用 mid。用第 4.1 节的链上证据说明理由，把 abstract 原定的口径作为敏感性分析（第 4.4 节）。
 - [ ] 说明比赛结果的来源（ESPN）和延期赛的处理方式。
-- [ ] 讨论符号检验对系统性价格偏移敏感（第 4.4 节）。
+- [ ] 讨论符号检验对系统性价格偏移敏感（第 4.4 节和第 4.6(c) 节）。
+- [ ] 主结论的措辞：第 4.6(c) 节显示"能测出来"很勉强，决定报告里怎么写。
 - [ ] 等价边界的推导写进方法部分（第 3 节）。
 
 **收尾**
@@ -146,6 +220,7 @@ uv run python scripts/07_fetch_results.py
 uv run python scripts/08_onchain_check.py
 for t in ktrade trade pmtrade; do uv run python scripts/05_analyze.py --table data/processed/analysis_table_sens_$t.csv --tag _sens_$t; done
 uv run python scripts/09_sensitivity_summary.py
+uv run python scripts/10_supplementary.py
 ```
 
 API 返回都缓存在 `data/raw/`，重跑时不会重新下载。

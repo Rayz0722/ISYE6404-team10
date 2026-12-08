@@ -1,0 +1,7 @@
+method,tests,p,ci_lo,ci_hi
+Paired t (parametric benchmark),mean,0.04829941897121928,-0.0011942014961769903,-4.4870284131775856e-06
+"Bootstrap, percentile",mean,,-0.001198197233606559,-1.982274590164251e-05
+"Bootstrap, BCa",mean,,-0.001230713137726864,-2.9922233163200077e-05
+Sign-flip permutation,mean,0.050794920507949204,,
+Wilcoxon signed-rank,pseudo-median,0.10513768821301209,,
+Sign test,median,0.921642360776371,,
