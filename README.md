@@ -34,6 +34,8 @@ uv run python scripts/05_analyze.py --table data/processed/analysis_table_sens_t
 uv run python scripts/05_analyze.py --table data/processed/analysis_table_sens_pmtrade.csv --tag _sens_pmtrade
 uv run python scripts/09_sensitivity_summary.py
 uv run python scripts/10_supplementary.py
+uv run python scripts/11_fetch_extra_cutoffs.py
+uv run python scripts/12_lead_time.py
 ```
 
 Results go to `reports/tables/` and `reports/figures/`. Section 3 explains
@@ -118,7 +120,7 @@ uv run python scripts/00_check_apis.py
 
 | Location | Contents | In git? | Size |
 | --- | --- | --- | --- |
-| `data/raw/gamma-api/`, `clob/`, `external-api/` | Cached Polymarket and Kalshi API responses (JSON) | yes | ~140 MB |
+| `data/raw/gamma-api/`, `clob/`, `external-api/` | Cached Polymarket and Kalshi API responses (JSON) | yes | ~250 MB |
 | `data/raw/site/` | Cached ESPN scoreboard responses | yes | ~19 MB |
 | `data/interim/*.csv` | Market lists, ESPN results | yes | small |
 | `data/processed/*.csv` | Matched games, prices, analysis tables | yes | ~5 MB |
@@ -367,6 +369,35 @@ uv run python scripts/10_supplementary.py
 - It uses its own random stream (`SEED + 10`), so the main results in
   `results.json` do not change. **Time:** about a minute.
 
+### 11 — Prices at exploratory cutoffs
+
+```bash
+uv run python scripts/11_fetch_extra_cutoffs.py
+```
+
+- **Does:** records prices 12 h, 6 h and 2 h before tip-off, with a 10-minute
+  staleness limit (`EXPLORATORY_*` in `config.py`). The 2 h values are read
+  from the window step 03 cached for the 1 h cutoff, so they need no requests.
+- **Writes:** `data/processed/prices_extra.csv` and
+  `analysis_table_lead.csv` (all five cutoffs: 24, 12, 6, 2, 1 h).
+- **Time:** seconds from cache; about 7,400 requests (roughly an hour) from
+  scratch.
+- These cutoffs were added on 2026-12-08, **after** the main results were
+  seen. Treat everything built on them as exploratory.
+
+### 12 — Lead-time analysis (exploratory)
+
+```bash
+uv run python scripts/12_lead_time.py
+```
+
+- **Does:** on the games included at all five cutoffs, computes mean Brier
+  score, mean D, the price gap and the Kalshi spread per cutoff with
+  bootstrap CIs, then Friedman tests and Page's trend test across cutoffs
+  (games as blocks) and the change at each step.
+- **Writes:** `reports/tables/lead_time.csv`, `lead_time.json`,
+  `reports/figures/lead_time.{png,pdf}`.
+
 ---
 
 ## 4. Where the results are
@@ -376,6 +407,7 @@ uv run python scripts/10_supplementary.py
 | Main results (accuracy, calibration, timing) | `reports/tables/results.json` |
 | Reliability tables | `reports/tables/reliability_{polymarket,kalshi}.csv` |
 | Sensitivity runs | `reports/tables/results_sens_*.json`, `sensitivity_summary.csv` |
+| Lead-time curve (exploratory) | `reports/tables/lead_time.csv`, `lead_time.json` |
 | Supplementary analyses | `reports/tables/supplementary.json` and the tables listed under step 10 |
 | CLOB vs on-chain trades | `reports/tables/onchain_check_summary.json`, `onchain_check.csv` |
 | Settlement check vs ESPN | `data/processed/results_check.csv` |
@@ -392,6 +424,7 @@ justification in a comment:
 | --- | --- |
 | Season window | 2025-10-21 to 2026-04-12, regular season only |
 | Cutoffs | 24 h (primary) and 1 h before Polymarket `gameStartTime` |
+| Exploratory cutoffs | 12 h, 6 h, 2 h; 10-minute staleness limit (added after the main results) |
 | `PRICE_BASIS` | `"mid"` |
 | `STALENESS_LIMIT_S` | 1 h at the 24 h cutoff, 10 min at the 1 h cutoff |
 | `EQUIVALENCE_MARGIN` | 0.005 Brier units |
@@ -449,7 +482,7 @@ src/pmk/
   onchain.py       Polymarket-v1 download/filter, last on-chain trade at cutoffs
   results.py       ESPN final scores, settlement check
   analysis/        accuracy, calibration, timing, supplementary, bootstrap, plots
-scripts/           00-10 pipeline steps (section 3)
+scripts/           00-12 pipeline steps (section 3)
 tests/             synthetic tests (no network)
 data/              raw (API cache) / interim / processed
 reports/           tables and figures for the write-up

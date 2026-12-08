@@ -52,6 +52,14 @@ STALENESS_LIMIT_S = {24: 60 * 60, 1: 10 * 60}
 # half-cent and p(home) + p(away) was exactly 1, i.e. a midpoint series.
 PRICE_BASIS = "mid"
 
+# EXPLORATORY (added 2026-12-08, after the main results were seen): extra
+# cutoffs for the lead-time curve. Not part of the pre-set analysis; report
+# them as exploratory. 12 h and 6 h need new API requests; 2 h is read from the
+# window already cached for the 1 h cutoff (tip-off minus 3 h to minus 1 h).
+EXPLORATORY_CUTOFFS_H = (12, 6, 2)
+EXPLORATORY_STALENESS_S = 10 * 60   # same limit as the 1 h cutoff
+EXPLORATORY_LOOKBACK_S = 2 * 3600
+
 # --- Inference -----------------------------------------------------------------
 SEED = 6404
 BOOTSTRAP_B = 10_000

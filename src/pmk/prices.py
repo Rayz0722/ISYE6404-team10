@@ -80,7 +80,8 @@ def collect_prices(games: pd.DataFrame, cutoffs=config.CUTOFFS_H, progress: bool
 
 
 def build_analysis_table(games: pd.DataFrame, prices: pd.DataFrame,
-                         basis: str = config.PRICE_BASIS, pm_basis: str = "mid") -> pd.DataFrame:
+                         basis: str = config.PRICE_BASIS, pm_basis: str = "mid",
+                         staleness: dict | None = None) -> pd.DataFrame:
     """Wide table: one row per game x cutoff with p_pm, p_k, y and inclusion.
 
     `basis` picks the Kalshi price; `pm_basis` the Polymarket one ("mid" = CLOB
@@ -99,7 +100,8 @@ def build_analysis_table(games: pd.DataFrame, prices: pd.DataFrame,
     wide = wide.merge(games[["game_id", "y_home", "outcome_agree", "rules_verified",
                              "pm_rule_flags", "k_rule_flags"]], on="game_id")
 
-    limit = wide["cutoff_h"].map(config.STALENESS_LIMIT_S)
+    # `staleness` overrides the per-cutoff limits (used for exploratory cutoffs).
+    limit = wide["cutoff_h"].map(staleness or config.STALENESS_LIMIT_S)
     reasons = pd.Series("", index=wide.index)
     reasons[wide["p_pm"].isna()] += "no_pm_price;"
     reasons[wide["p_k"].isna()] += "no_kalshi_price;"

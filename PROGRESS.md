@@ -1,6 +1,6 @@
 # 项目进度：Polymarket vs. Kalshi（ISyE 6404 Team 10）
 
-更新：2026-12-07 · 对照文件：`isye6404-team10 abstract.pdf`
+更新：2026-12-08 · 对照文件：`isye6404-team10 abstract.pdf`
 
 研究对象：NBA 2025–26 常规赛 game-winner 合约，两个平台逐场配对，YES = 主队赢，在开赛前 24 h（主分析）和 1 h 取价。
 
@@ -21,6 +21,8 @@
 | 08 | `scripts/08_onchain_check.py` | **新** 链上成交价和 CLOB / Kalshi 价格对比；生成三张敏感性分析表 |
 | 09 | `scripts/09_sensitivity_summary.py` | 主分析和敏感性分析放在一张表里对比 |
 | 10 | `scripts/10_supplementary.py` + `src/pmk/analysis/supplementary.py` | **新** 补充非参数分析（第 4.6 节）：描述统计、正态性、六种推断方法对照、秩相关、核回归校准曲线、分层比较、赛季趋势、McNemar |
+| 11 | `scripts/11_fetch_extra_cutoffs.py` | **新** 探索性截止点 12 h / 6 h / 2 h 的价格 → `prices_extra.csv`、`analysis_table_lead.csv` |
+| 12 | `scripts/12_lead_time.py` | **新** 五个截止点上的准确度和平台差距（第 4.7 节） |
 
 - 测试：`tests/` 下 18 个合成数据测试，全部通过，不需要联网。
 - 依赖：新增 `pyarrow`，用来读 parquet。
@@ -183,7 +185,36 @@
 
 **(h) McNemar**：1211 场里（9 场有一边正好是 0.5，没有倾向，已去掉）两个平台只在 11 场上看好不同的球队：Polymarket 独对 8 场，Kalshi 独对 3 场，精确 p = 0.23。猜对率 69.2% 对 68.8%。
 
-**没有做的**：12 h / 6 h / 3 h 等更多截止点。需要先确认 Kalshi 的缓存是否覆盖这些时间点，可能要重新请求 API。
+### 4.7 更多截止点（探索性，`reports/tables/lead_time.{csv,json}`，图 `lead_time`，2026-12-08）
+
+**这一节是看过主结果之后加的，报告里要标成探索性分析，不能和预先定好的 24 h 主分析并列。**
+
+- 新增 12 h、6 h、2 h 三个截止点。12 h 和 6 h 重新请求了 API（约 7,400 次，新增缓存 91 MB）；2 h 直接从第 03 步为 1 h 截止点缓存的窗口里读。3 h 没有做：现有缓存只到开赛前 3 h 的边界，要另外请求。
+- 新截止点的新鲜度上限统一用 10 分钟（`config.EXPLORATORY_STALENESS_S`）。各截止点入选场数：24 h 1220，12 h 1216，6 h 1227，2 h 1225，1 h 1225。24 h 和 1 h 的价格和入选情况与主分析表逐行一致。
+- 下面只用五个截止点都入选的 **1207 场**，每场比赛是一个区组。
+
+| 截止点 | Brier：PM | Brier：K | 平均 D | D 的 95% CI | 平均 \|PM − K\| | K 价差 |
+|---|---|---|---|---|---|---|
+| 24 h | 0.1989 | 0.1995 | −0.0006 | [−0.0012, −0.00002] | 0.81 分 | 1.98 分 |
+| 12 h | 0.1972 | 0.1969 | +0.0002 | [−0.0001, 0.0006] | 0.53 分 | 1.16 分 |
+| 6 h | 0.1960 | 0.1963 | −0.0004 | [−0.0008, 0.00001] | 0.49 分 | 1.11 分 |
+| 2 h | 0.1955 | 0.1956 | −0.0000 | [−0.0004, 0.0003] | 0.43 分 | 1.09 分 |
+| 1 h | 0.1950 | 0.1951 | −0.0000 | [−0.0004, 0.0003] | 0.45 分 | 1.07 分 |
+
+| 跨截止点的检验 | Friedman χ²（df = 4） | p | Page 趋势检验（越临近越小）p |
+|---|---|---|---|
+| Brier，Polymarket | 67.6 | < 10⁻¹³ | < 10⁻¹⁰ |
+| Brier，Kalshi | 78.7 | < 10⁻¹⁵ | < 10⁻¹³ |
+| \|PM − K\| | 207.1 | < 10⁻⁴³ | < 10⁻³⁰ |
+| Kalshi 价差 | 766.9 | < 10⁻¹⁶⁴ | < 10⁻⁵⁸ |
+| D | 7.70 | 0.10 | 见下 |
+
+- **两个平台都随着开赛临近单调变准**，1 h 比 24 h 的 Brier 低约 0.004（PM −0.0038，K −0.0044，配对 bootstrap 的 95% CI 都不含 0）。提升主要发生在 24 h → 12 h。
+- **两边价格也越来越接近**：平均价格差从 0.81 分降到 0.45 分，降幅大部分在 24 h → 12 h；Kalshi 的价差同期从 2 分降到 1.1 分。
+- **平台间的准确度差距在每个截止点都落在 ±0.005 以内**，Friedman 检验不显著（p = 0.10）。
+- **24 h 的"能测出来"没有在其他截止点重现**：只有 24 h 的 95% CI 不含 0，12 h 的符号反过来，2 h 和 1 h 基本是 0。D 对"越临近越大（趋向 0）"的 Page 检验 p = 0.010。24 h 也正是 Kalshi 价差最宽的时候（2 分对 1.1 分），mid 本身更粗。这进一步支持把主结论写成"没有实际差别"，不要强调 24 h 的显著性。
+- 五个截止点各算一个 CI，没有做多重比较校正，这也是只能当探索性结果的原因之一。
+- 图 `lead_time` 第一幅画的是相对 24 h 的配对变化，不是 Brier 的水平值。场间差异（SD 约 0.18）远大于 0.004 的场内变化，画水平值会看不出趋势。
 
 ## 5. 还要做的
 
@@ -221,6 +252,8 @@ uv run python scripts/08_onchain_check.py
 for t in ktrade trade pmtrade; do uv run python scripts/05_analyze.py --table data/processed/analysis_table_sens_$t.csv --tag _sens_$t; done
 uv run python scripts/09_sensitivity_summary.py
 uv run python scripts/10_supplementary.py
+uv run python scripts/11_fetch_extra_cutoffs.py
+uv run python scripts/12_lead_time.py
 ```
 
 API 返回都缓存在 `data/raw/`，重跑时不会重新下载。

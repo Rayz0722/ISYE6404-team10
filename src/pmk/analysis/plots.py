@@ -127,3 +127,30 @@ def gap_vs_volume(volume: np.ndarray, gap: np.ndarray, path: Path):
     ax.set(xscale="log", xlabel="Polymarket volume before the 24 h cutoff (USDC)",
            ylabel="|Polymarket − Kalshi| (cents)")
     _save(fig, path)
+
+
+def lead_time_curves(tab: pd.DataFrame, path: Path):
+    """tab: one row per cutoff with brier_pm/k, d and gap means and 95% CIs."""
+    x = np.arange(len(tab))
+    labels = [f"{h:g} h" for h in tab.cutoff_h]
+    fig, axes = plt.subplots(1, 3, figsize=(11.5, 3.3))
+    # Paired change since 24 h: the between-game spread of Brier scores (about
+    # 0.18) would hide a within-game change of 0.004 if levels were plotted.
+    axes[0].axhline(0, color="k", lw=0.8)
+    for col, color, name, dx in (("brier_pm_chg", PM_COLOR, "Polymarket", -0.06), ("brier_k_chg", K_COLOR, "Kalshi", 0.06)):
+        axes[0].errorbar(x[1:] + dx, tab[col][1:], yerr=[(tab[col] - tab[col + "_lo"])[1:], (tab[col + "_hi"] - tab[col])[1:]],
+                         fmt="o-", color=color, ms=4, lw=1, capsize=2, label=name)
+    axes[0].plot([x[0]], [0], "o", color="0.25", ms=4)
+    axes[0].set(ylabel="Change in mean Brier since 24 h")
+    axes[0].legend(frameon=False)
+    axes[1].axhline(0, color="k", lw=0.8)
+    axes[1].errorbar(x, tab.d, yerr=[tab.d - tab.d_lo, tab.d_hi - tab.d], fmt="o-", color="0.25", ms=4, lw=1, capsize=2)
+    axes[1].set(ylabel="Mean D (Polymarket − Kalshi)")
+    axes[2].errorbar(x, 100 * tab.gap, yerr=[100 * (tab.gap - tab.gap_lo), 100 * (tab.gap_hi - tab.gap)],
+                     fmt="o-", color="0.25", ms=4, lw=1, capsize=2)
+    axes[2].set(ylabel="Mean |Polymarket − Kalshi| (cents)")
+    for ax in axes:
+        ax.set_xticks(x, labels)
+        ax.set_xlabel("Time before tip-off")
+    fig.tight_layout()
+    _save(fig, path)
