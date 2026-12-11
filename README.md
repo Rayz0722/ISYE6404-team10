@@ -11,8 +11,6 @@ before tip-off.
 | Are quoted probabilities calibrated? | Reliability diagrams; grouped residual statistic with Bernoulli-simulated null; paired bootstrap of the reliability term | `pmk.analysis.calibration` |
 | Does accuracy, and the platform gap, change from 24 h to 1 h? | Within-game changes, paired bootstrap | `pmk.analysis.timing` |
 
-Current results, decisions, and open items are in [PROGRESS.md](PROGRESS.md).
-
 ---
 
 ## Quick start
@@ -486,7 +484,6 @@ scripts/           00-12 pipeline steps (section 3)
 tests/             synthetic tests (no network)
 data/              raw (API cache) / interim / processed
 reports/           tables and figures for the write-up
-PROGRESS.md        current results and open items
 ```
 
 ## 9. Troubleshooting
@@ -497,7 +494,7 @@ PROGRESS.md        current results and open items
 - **`ModuleNotFoundError: pmk`:** run through `uv run`, or install with
   `pip install -e .` in the activated environment.
 - **Parquet read error:** `pyarrow` is missing. Run `uv sync` again.
-- **Results differ from `PROGRESS.md`:** check whether you deleted
+- **Results differ from the committed `reports/tables/`:** check whether you deleted
   `data/raw/` and re-downloaded. Live APIs can differ from the cached copy.
 
 ## 10. Team ownership
