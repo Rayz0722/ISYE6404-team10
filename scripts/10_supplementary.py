@@ -90,11 +90,11 @@ pd.DataFrame([
 ]).to_csv(T / "mean_d_methods.csv", index=False)
 
 # Why the mean and the rank tests disagree: split D by who was favoured and who won.
-prim["k_higher"] = np.sign(prim.p_k - prim.p_pm)
+# Same tie tolerance as the sign test, so these counts add up to its 467 / 463.
 out["d_by_outcome"] = {
     ("home won" if w else "away won"): {
         "n": int(len(g)), "mean_d": float(g.d.mean()), "median_d": float(g.d.median()),
-        "pm_better": int((g.d < 0).sum()), "k_better": int((g.d > 0).sum())}
+        "pm_better": int((g.d < -1e-12).sum()), "k_better": int((g.d > 1e-12).sum())}
     for w, g in prim.groupby(prim.y_home == 1)}
 
 # --- 4. Rank correlations -------------------------------------------------------------
@@ -169,7 +169,9 @@ def kw(col, by):
     return {"H": float(r.statistic), "df": int(prim[by].nunique() - 1), "p": float(r.pvalue)}
 
 prim["month"] = prim.date.dt.strftime("%Y-%m")
-prim["strength"] = pd.cut((prim.p_pm - 0.5).abs(), [-0.001, 0.1, 0.2, 0.3, 0.5],
+# Rounded so that a price such as 0.60 or 0.40 always lands in the same group
+# (|0.6 - 0.5| is 0.0999... in floating point, |0.4 - 0.5| is 0.1000...).
+prim["strength"] = pd.cut((prim.p_pm - 0.5).abs().round(9), [-0.001, 0.1, 0.2, 0.3, 0.5],
                           labels=["toss-up (<10)", "lean (10-20)", "clear (20-30)", "heavy (>30)"])
 strata("month").to_csv(T / "strata_month.csv", index=False)
 strata("strength").to_csv(T / "strata_strength.csv", index=False)

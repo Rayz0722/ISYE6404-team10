@@ -31,8 +31,9 @@ for tag, label in SPECS.items():
     tab = pd.read_csv(config.PROCESSED / f"analysis_table{tag}.csv")
     tab = tab[tab.included & (tab.cutoff_h == config.PRIMARY_CUTOFF_H)]
     d = (tab.p_pm - tab.y_home) ** 2 - (tab.p_k - tab.y_home) ** 2
-    nz = tab[d != 0]
-    k_better = d[d != 0] > 0
+    untied = d.abs() > 1e-12      # same tie tolerance as the sign test
+    nz = tab[untied]
+    k_better = d[untied] > 0
 
     rows.append({
         "spec": label, "n": a["n"], "mean_D": a["mean_d"],

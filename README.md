@@ -133,7 +133,9 @@ result:
 - Step 00, and the one `historical/cutoff` call in step 01, always go to
   the network.
 - To force a fresh download, delete the matching folder under `data/raw/`.
-  The live APIs may have changed since the data was cached on 2026-11-18.
+  The live APIs may have changed since the data was cached (2026-11-16 for
+  the main markets and prices, 2026-11-18 for ESPN scores, 2026-12-07/08 for
+  the 12 h, 6 h and 2 h cutoffs).
 
 Step 06 is the only download you must run yourself. It streams about
 11 GB from Hugging Face but keeps only about 110 MB (see 06 below).
